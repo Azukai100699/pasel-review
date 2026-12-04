@@ -1,0 +1,355 @@
+{
+ "schema": "pasel.submission/1",
+ "meta": {
+  "title": "Health clinic, Nimba County: full review",
+  "submittedBy": "engineer@example.org",
+  "county": "Nimba",
+  "project": "Clinic 3"
+ },
+ "analyses": [
+  "ahp",
+  "saw",
+  "topsis",
+  "cba",
+  "lcca",
+  "sensitivity",
+  "montecarlo",
+  "schedule",
+  "ranking"
+ ],
+ "mcda": {
+  "alternatives": [
+   "Diesel pump",
+   "Solar pump"
+  ],
+  "criteria": [
+   {
+    "name": "Cost",
+    "type": "cost"
+   },
+   {
+    "name": "Reliability",
+    "type": "benefit"
+   }
+  ],
+  "pairs": [
+   {
+    "i": 0,
+    "j": 1,
+    "value": 3
+   }
+  ],
+  "matrix": [
+   [
+    18000,
+    7
+   ],
+   [
+    26000,
+    8
+   ]
+  ]
+ },
+ "project": {
+  "years": 10,
+  "rate": 0.08,
+  "drivers": {
+   "yield": {
+    "label": "Paddy yield (t/ha)",
+    "base": 3.2,
+    "dist": {
+     "type": "pert",
+     "min": 2.2,
+     "mode": 3.2,
+     "max": 3.8
+    }
+   }
+  },
+  "lines": [
+   {
+    "label": "Pump and installation",
+    "kind": "capex",
+    "amount": 18000
+   },
+   {
+    "label": "Rice sales",
+    "kind": "benefit",
+    "amount": 7500,
+    "driver": "yield"
+   },
+   {
+    "label": "Engine overhaul",
+    "kind": "replacement",
+    "amount": 3000,
+    "from": 5,
+    "to": 5
+   },
+   {
+    "label": "Pump resale",
+    "kind": "salvage",
+    "amount": 2000
+   }
+  ]
+ },
+ "options": {
+  "sensitivity": {
+   "output": "npv",
+   "delta": 0.2
+  },
+  "montecarlo": {
+   "n": 5000,
+   "seed": 2026,
+   "output": "npv"
+  },
+  "schedule": {
+   "n": 3000,
+   "seed": 7
+  }
+ },
+ "schedule": {
+  "activities": [
+   {
+    "id": "A",
+    "name": "Site clearing",
+    "duration": {
+     "type": "pert",
+     "min": 8,
+     "mode": 10,
+     "max": 16
+    },
+    "after": [],
+    "weather": "earthworks"
+   },
+   {
+    "id": "B",
+    "name": "Foundations",
+    "duration": {
+     "type": "pert",
+     "min": 25,
+     "mode": 35,
+     "max": 55
+    },
+    "after": [
+     "A"
+    ],
+    "weather": "earthworks"
+   },
+   {
+    "id": "C",
+    "name": "Procure materials",
+    "duration": {
+     "type": "pert",
+     "min": 30,
+     "mode": 45,
+     "max": 70
+    },
+    "after": []
+   },
+   {
+    "id": "D",
+    "name": "Structure and slab",
+    "duration": {
+     "type": "pert",
+     "min": 40,
+     "mode": 50,
+     "max": 75
+    },
+    "after": [
+     "B",
+     "C"
+    ],
+    "weather": "concrete"
+   },
+   {
+    "id": "E",
+    "name": "Roofing",
+    "duration": {
+     "type": "pert",
+     "min": 10,
+     "mode": 14,
+     "max": 25
+    },
+    "after": [
+     "D"
+    ],
+    "weather": "concrete"
+   },
+   {
+    "id": "F",
+    "name": "Interior finishes",
+    "duration": {
+     "type": "pert",
+     "min": 20,
+     "mode": 30,
+     "max": 45
+    },
+    "after": [
+     "E"
+    ],
+    "weather": "indoor"
+   },
+   {
+    "id": "G",
+    "name": "Drainage and grounds",
+    "duration": {
+     "type": "pert",
+     "min": 10,
+     "mode": 15,
+     "max": 25
+    },
+    "after": [
+     "D"
+    ],
+    "weather": "earthworks"
+   },
+   {
+    "id": "H",
+    "name": "Commissioning",
+    "duration": 7,
+    "after": [
+     "F",
+     "G"
+    ]
+   }
+  ],
+  "targetDate": "2028-01-31",
+  "calendar": {
+   "start": "2027-04-15",
+   "profiles": {
+    "earthworks": [
+     1,
+     1,
+     0.95,
+     0.8,
+     0.5,
+     0.25,
+     0.2,
+     0.2,
+     0.2,
+     0.4,
+     0.75,
+     0.95
+    ],
+    "concrete": [
+     1,
+     1,
+     1,
+     0.9,
+     0.7,
+     0.5,
+     0.45,
+     0.45,
+     0.45,
+     0.6,
+     0.85,
+     1
+    ],
+    "indoor": [
+     1,
+     1,
+     1,
+     1,
+     0.95,
+     0.85,
+     0.8,
+     0.8,
+     0.8,
+     0.9,
+     0.95,
+     1
+    ]
+   },
+   "seasonShift": {
+    "type": "pert",
+    "min": -20,
+    "mode": 0,
+    "max": 30
+   },
+   "wetness": {
+    "type": "pert",
+    "min": 0.7,
+    "mode": 1,
+    "max": 1.5
+   }
+  }
+ },
+ "ranking": {
+  "referenceVersion": "ref-2026-01",
+  "needs": [
+   {
+    "id": "food",
+    "name": "Food independence",
+    "kind": "target",
+    "importance": 0.5
+   },
+   {
+    "id": "roads",
+    "name": "Roads",
+    "kind": "condition",
+    "importance": 0.3
+   }
+  ],
+  "spineFloor": 0.5,
+  "criteria": [
+   {
+    "key": "need",
+    "weight": 0.6
+   },
+   {
+    "key": "share",
+    "weight": 0.4
+   }
+  ],
+  "alternatives": [
+   {
+    "id": "A",
+    "name": "County A",
+    "measures": {
+     "food": {
+      "target": 100,
+      "done": 40
+     },
+     "roads": {
+      "segments": [
+       {
+        "length": 10,
+        "condition": 0.2
+       },
+       {
+        "length": 10,
+        "condition": 0.9,
+        "spine": true
+       }
+      ]
+     }
+    },
+    "impact": {
+     "people": 40000,
+     "population": 120000
+    }
+   },
+   {
+    "id": "B",
+    "name": "County B",
+    "measures": {
+     "food": {
+      "target": 200,
+      "done": 100
+     },
+     "roads": {
+      "segments": [
+       {
+        "length": 30,
+        "condition": 0.5
+       }
+      ]
+     }
+    },
+    "impact": {
+     "people": 80000,
+     "population": 100000
+    }
+   }
+  ]
+ }
+}

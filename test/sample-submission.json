@@ -1,0 +1,37 @@
+{
+  "schema": "pasel.submission/1",
+  "meta": {
+    "title": "Rice irrigation pump, Bong County",
+    "submittedBy": "engineer@example.org",
+    "county": "Bong",
+    "project": "Pump 1"
+  },
+  "analyses": ["ahp","topsis","cba","sensitivity","montecarlo"],
+  "mcda": {
+    "alternatives": ["Diesel pump","Solar pump"],
+    "criteria": [{"name":"Cost","type":"cost"},{"name":"Reliability","type":"benefit"}],
+    "pairs": [{"i":0,"j":1,"value":3}],
+    "matrix": [[18000,7],[26000,8]]
+  },
+  "project": {
+    "years": 10,
+    "rate": 0.08,
+    "drivers": {
+      "yield": {
+        "label": "Paddy yield (t/ha)",
+        "base": 3.2,
+        "dist": {"type":"pert","min":2.2,"mode":3.2,"max":3.8}
+      }
+    },
+    "lines": [
+      {"label":"Pump and installation","kind":"capex","amount":18000},
+      {"label":"Rice sales","kind":"benefit","amount":7500,"driver":"yield"},
+      {"label":"Engine overhaul","kind":"replacement","amount":3000,"from":5,"to":5},
+      {"label":"Pump resale","kind":"salvage","amount":2000}
+    ]
+  },
+  "options": {
+    "sensitivity": {"output":"npv","delta":0.2},
+    "montecarlo": {"n":5000,"seed":2026,"output":"npv"}
+  }
+}

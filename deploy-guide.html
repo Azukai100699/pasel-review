@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PASEL review service: step by step</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EDE7DD;--sf:#F6F1E9;--ln:#C9BDA1;--tx:#2A1F06;--mu:#624E1F;--ac:#803C3C;--gold:#D9B35A;--hd:'Bricolage Grotesque',system-ui,sans-serif;--bd:'Source Serif 4',Georgia,serif}
+@media(prefers-color-scheme:dark){:root{--bg:#2A1F06;--sf:#352A10;--ln:#5a4a22;--tx:#EDE7DD;--mu:#C9BDA1;--ac:#E3A0A0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 1.05rem/1.6 var(--bd)}
+.wrap{max-width:780px;margin:0 auto;padding:40px 20px 90px}
+h1{font:800 clamp(2rem,6vw,3rem)/1.05 var(--hd);margin:0 0 10px;letter-spacing:-.02em}
+h2{font:800 1.5rem/1.2 var(--hd);margin:0}
+.lede{color:var(--mu);margin:0 0 22px;max-width:62ch}
+.rule{height:3px;width:56px;background:var(--gold);margin:0 0 22px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--ln);margin:0 0 26px;display:flex;align-items:center;gap:14px;font:500 .95rem var(--hd)}
+.bar .track{flex:1;height:10px;border-radius:99px;background:var(--ln);overflow:hidden}.bar .fill{height:100%;width:0;background:var(--mu);transition:width .3s}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 34px}
+.fact{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:12px 16px}.fact b{display:block;font:800 .8rem var(--hd);letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+section{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:22px 22px 12px;margin:0 0 22px}
+section header{display:flex;gap:14px;align-items:baseline;margin:0 0 6px}
+.n{font:800 .85rem var(--hd);background:var(--tx);color:var(--bg);border-radius:99px;padding:3px 12px;white-space:nowrap}
+.time{color:var(--mu);font:500 .85rem var(--hd);margin-left:auto;white-space:nowrap}
+section>p{margin:.2em 0 12px;color:var(--mu)}
+.st{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--ln)}
+.st input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--mu);cursor:pointer}
+.st label{cursor:pointer;display:block}.st.done label{opacity:.55;text-decoration:line-through}
+.st .sub{display:block;color:var(--mu);font-size:.95rem;margin-top:3px}
+code{font:500 .9em ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--ln);border-radius:5px;padding:1px 7px;white-space:nowrap;max-width:100%}
+code.long{white-space:normal;overflow-wrap:anywhere}
+button.cp,button.gen{font:500 .78rem var(--hd);border:1px solid var(--mu);background:transparent;color:var(--mu);border-radius:99px;padding:1px 10px;margin-left:6px;cursor:pointer}
+button.gen{padding:3px 14px;font-size:.85rem}
+button.cp:hover,button.gen:hover{background:var(--mu);color:var(--bg)}
+.warn{border-left:4px solid var(--ac);background:var(--bg);padding:10px 14px;margin:6px 0 14px;border-radius:0 6px 6px 0;font-size:.97rem}
+.warn b{color:var(--ac)}
+table{border-collapse:collapse;width:100%;margin:6px 0 14px;font-size:.95rem}
+th,td{text-align:left;border-top:1px solid var(--ln);padding:8px 8px 8px 0;vertical-align:top}
+th{font:800 .75rem var(--hd);letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+details{border-top:1px solid var(--ln);padding:12px 0}details summary{cursor:pointer;font:800 1rem var(--hd)}details p{margin:.5em 0 0;color:var(--mu)}
+footer{color:var(--mu);font-size:.9rem;margin-top:30px}
+a{color:var(--ac)}
+#t{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--tx);color:var(--bg);font:500 .9rem var(--hd);padding:8px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .25s}#t.on{opacity:1}
+@media(max-width:560px){.time{display:none}section{padding:18px 16px 8px}table{display:block;overflow-x:auto}}
+@media(max-width:360px){code{white-space:normal;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>PASEL review service</h1>
+<div class="rule"></div>
+<p class="lede">Put the receiving service and the directors’ review page online at <b>review.pasel-liberia.org</b>. Engineers’ phones send analyses there; the service re-runs the engine itself; the directors approve or deny, two of three. Tick each box as you go. The ticks are saved in this browser.</p>
+
+<div class="bar" aria-live="polite"><span id="cnt">0 of 0 done</span><div class="track"><div class="fill" id="fill"></div></div></div>
+
+<div class="facts">
+<div class="fact"><b>Time</b>About 1½ hours, plus waits for DNS and email checks</div>
+<div class="fact"><b>Cost</b>Railway Hobby plan ($5 a month, usage-based). The email service has a free plan; check its current limits.</div>
+<div class="fact"><b>Need</b>GitHub, Railway, GoDaddy logins; the three directors’ email addresses; <code>pasel-review-service.zip</code></div>
+</div>
+
+<section data-s="0">
+<header><span class="n">Step 0</span><h2>Get ready</h2></header>
+<div class="st"><input type="checkbox" id="a1"><label for="a1">Download <code>pasel-review-service.zip</code> from the chat and unzip it. You get a folder called <code>pasel-review-service</code>.</label></div>
+<div class="st"><input type="checkbox" id="a2"><label for="a2">Open a <b>password manager</b> (or a notebook kept somewhere private). You will save a few secret values in it as you go. <span class="sub">The two secrets in step 4 must be saved the moment you make them. They cannot be shown again.</span></label></div>
+<div class="st"><input type="checkbox" id="a3"><label for="a3">Turn on <b>two-step sign-in</b> for GitHub, Railway, GoDaddy and (in step 3) the email service. <span class="sub">Whoever controls these accounts controls this service, so they are the real keys to it.</span></label></div>
+</section>
+
+<section data-s="1">
+<header><span class="n">Step 1</span><h2>Put the files on GitHub</h2><span class="time">10 min</span></header>
+<p>Use a <b>new, private</b> repository. It is separate from the website repository.</p>
+<div class="st"><input type="checkbox" id="b1"><label for="b1">On GitHub click <b>New repository</b>. Name it <code>pasel-review</code><button class="cp" data-c="pasel-review">Copy</button>. Choose <b>Private</b>. Leave “Add a README” unticked. Click <b>Create repository</b>.</label></div>
+<div class="st"><input type="checkbox" id="b2"><label for="b2">On the empty repository page click <b>uploading an existing file</b>.</label></div>
+<div class="st"><input type="checkbox" id="b3"><label for="b3">Open the unzipped folder, select <b>everything inside it</b> (not the folder itself) and drag it onto the GitHub page. <span class="sub">There are about 30 files, including the <code>public</code> and <code>test</code> folders. Wait until every file has finished uploading.</span></label></div>
+<div class="st"><input type="checkbox" id="b4"><label for="b4">Leave “Commit directly to the main branch” selected and click <b>Commit changes</b>.</label></div>
+<div class="st"><input type="checkbox" id="b5"><label for="b5">Check: the front page lists <code>server.js</code>, <code>package.json</code>, <code>pasel-engine.js</code>, <code>README.md</code>, and the folders <code>public</code> and <code>test</code>. <span class="sub">If they are inside another folder, move them up to the top level, or delete the repository and upload again.</span></label></div>
+</section>
+
+<section data-s="2">
+<header><span class="n">Step 2</span><h2>Create the service on Railway, with storage</h2><span class="time">10 min</span></header>
+<div class="warn"><b>The first start will fail. That is expected.</b> The service refuses to run until it has its settings, and it lists exactly what is missing in the deploy log. Nothing is lost.</div>
+<div class="st"><input type="checkbox" id="c1"><label for="c1">On Railway click <b>New Project</b>, then <b>Deploy from GitHub repo</b>, and choose <code>pasel-review</code>. <span class="sub">Make this a <b>new project</b>, not part of the website project.</span></label></div>
+<div class="st"><input type="checkbox" id="c2"><label for="c2">Let the first build finish. In the deploy log you will see a message “The PASEL review service cannot start yet” with a list. <span class="sub">Also look near the top of the build log for the Node version. It must be <b>22</b> or higher. If it says something lower, stop and send me the log.</span></label></div>
+<div class="st"><input type="checkbox" id="c3"><label for="c3"><b>Add the storage.</b> Right-click the empty canvas of the project (or press Cmd+K / Ctrl+K), choose <b>Create Volume</b>, pick the service, and set the mount path to <code>/data</code><button class="cp" data-c="/data">Copy</button>. <span class="sub">Type it with no space after it. Without this storage everything would be erased every time the service is updated, so the service will not start without it.</span></label></div>
+<div class="st"><input type="checkbox" id="c4"><label for="c4">Open the service, <b>Settings</b>, find <b>Healthcheck Path</b> and enter <code>/healthz</code><button class="cp" data-c="/healthz">Copy</button>. <span class="sub">Railway then only switches to a new version once it answers.</span></label></div>
+<div class="st"><input type="checkbox" id="c5"><label for="c5">In Railway’s billing or usage settings turn on a <b>usage limit or alert</b> (for example $10 a month).</label></div>
+</section>
+
+<section data-s="3">
+<header><span class="n">Step 3</span><h2>Email: so sign-in codes can reach the directors</h2><span class="time">15 min + wait</span></header>
+<p>Directors sign in with their personal key <b>and</b> a six-digit code sent to their email. The service sends that email through <b>Resend</b>, a mail-sending service. Your own mailbox is not used.</p>
+<div class="st"><input type="checkbox" id="d1"><label for="d1">Go to <b>resend.com</b>, create an account and turn on two-step sign-in.</label></div>
+<div class="st"><input type="checkbox" id="d2"><label for="d2">In Resend open <b>Domains</b>, then <b>Add Domain</b>, and enter <code>mail.pasel-liberia.org</code><button class="cp" data-c="mail.pasel-liberia.org">Copy</button>. <span class="sub">A sub-address like <code>mail.</code> keeps this separate from any email you already use on <code>pasel-liberia.org</code>.</span></label></div>
+<div class="st"><input type="checkbox" id="d3"><label for="d3">Resend shows a few DNS records. The easiest way is the <b>Auto Configure</b> button for GoDaddy, which adds them for you after you approve it. <span class="sub">Otherwise add the records by hand in GoDaddy (<b>My Products → pasel-liberia.org → DNS → Add New Record</b>), copying type, name and value exactly as Resend shows them. There are normally three: an MX, a TXT for “send”, and a TXT for “resend._domainkey”. In GoDaddy’s Name box use only the part before <code>pasel-liberia.org</code>. Do not change or delete any record that is already there.</span></label></div>
+<div class="st"><input type="checkbox" id="d4"><label for="d4">Wait until Resend shows the domain as <b>Verified</b>. <span class="sub">Often a few minutes, sometimes hours.</span></label></div>
+<div class="st"><input type="checkbox" id="d5"><label for="d5">In Resend open <b>API Keys</b>, click <b>Create API Key</b>, name it <code>pasel-review</code>, give it <b>Sending access</b> only, and copy the key. <span class="sub">It starts with <code>re_</code> and is shown once. Save it in your password manager now.</span></label></div>
+</section>
+
+<section data-s="4">
+<header><span class="n">Step 4</span><h2>Give the service its settings</h2><span class="time">10 min</span></header>
+<p>On Railway open the service and its <b>Variables</b> tab. Add each of these. Names must be exactly as written.</p>
+<table>
+<tr><th>Name</th><th>Value</th></tr>
+<tr><td><code>PASEL_ENV</code><button class="cp" data-c="PASEL_ENV">Copy</button></td><td><code>production</code><button class="cp" data-c="production">Copy</button></td></tr>
+<tr><td><code>PASEL_ORIGIN</code><button class="cp" data-c="PASEL_ORIGIN">Copy</button></td><td><code>https://review.pasel-liberia.org</code><button class="cp" data-c="https://review.pasel-liberia.org">Copy</button></td></tr>
+<tr><td><code>PASEL_MAIL_FROM</code><button class="cp" data-c="PASEL_MAIL_FROM">Copy</button></td><td><code class="long">PASEL Review &lt;review@mail.pasel-liberia.org&gt;</code><button class="cp" data-c="PASEL Review <review@mail.pasel-liberia.org>">Copy</button></td></tr>
+<tr><td><code>PASEL_MAIL_API_KEY</code><button class="cp" data-c="PASEL_MAIL_API_KEY">Copy</button></td><td>the <code>re_…</code> key from step 3</td></tr>
+<tr><td><code>PASEL_SECRET</code><button class="cp" data-c="PASEL_SECRET">Copy</button></td><td>a long random value: make one below</td></tr>
+<tr><td><code>PASEL_ADMIN_TOKEN</code><button class="cp" data-c="PASEL_ADMIN_TOKEN">Copy</button></td><td>another long random value: make one below</td></tr>
+</table>
+<div class="st"><input type="checkbox" id="e1"><label for="e1">Make the two random values here. Each button makes a new value in this page only (nothing is sent anywhere). Copy it into Railway <b>and</b> into your password manager before you leave this page. <span class="sub">
+<button class="gen" data-for="g1">Make PASEL_SECRET</button> <code class="long" id="g1">(press the button)</code><button class="cp" data-from="g1">Copy</button><br>
+<button class="gen" data-for="g2">Make PASEL_ADMIN_TOKEN</button> <code class="long" id="g2">(press the button)</code><button class="cp" data-from="g2">Copy</button></span></label></div>
+<div class="warn"><b>Never change <code>PASEL_SECRET</code> after the directors start using the service.</b> It seals the audit log. Changing it makes the log’s seals fail and signs everyone out. Keep a safe copy. Do not set <code>PORT</code> or <code>PASEL_DB</code>; Railway and the storage provide them.</div>
+<div class="st"><input type="checkbox" id="e2"><label for="e2">All six variables added. Railway redeploys. <span class="sub">The deploy log should now say <code>listening</code> and show your address and engine <code>0.6.0</code>. If it still says “cannot start yet”, the list under it names what is wrong.</span></label></div>
+<div class="st"><input type="checkbox" id="e3"><label for="e3">Both secrets are saved in the password manager. <span class="sub">The admin token is the key to the admin page. Anyone who has it can add a director, so treat it like the master key.</span></label></div>
+</section>
+
+<section data-s="5">
+<header><span class="n">Step 5</span><h2>Connect review.pasel-liberia.org</h2><span class="time">10 min + wait</span></header>
+<div class="warn"><b>Don’t touch the existing GoDaddy records</b> (including <code>test</code>, <code>@</code> and <code>www</code>). You are only adding new ones.</div>
+<div class="st"><input type="checkbox" id="f1"><label for="f1">In Railway, <b>Settings → Networking → Custom Domain</b>. Enter <code>review.pasel-liberia.org</code><button class="cp" data-c="review.pasel-liberia.org">Copy</button>. <span class="sub">If it asks for a port, use the number in the <code>listening</code> log line. Railway then shows a <b>CNAME</b> value and may also show a <b>TXT</b> record.</span></label></div>
+<div class="st"><input type="checkbox" id="f2"><label for="f2">In GoDaddy open <b>My Products → pasel-liberia.org → DNS → Add New Record</b>. Type <b>CNAME</b>, Name <code>review</code><button class="cp" data-c="review">Copy</button>, Value the <code>….up.railway.app</code> address Railway shows. Save.</label></div>
+<div class="st"><input type="checkbox" id="f3"><label for="f3">If Railway also shows a TXT record, add it too: Type <b>TXT</b>, Name exactly what Railway shows without <code>.pasel-liberia.org</code> at the end, Value as shown. Save.</label></div>
+<div class="st"><input type="checkbox" id="f4"><label for="f4">Wait until Railway shows the domain as verified and the padlock (HTTPS) is set up. <span class="sub">Minutes to a few hours.</span></label></div>
+<div class="st"><input type="checkbox" id="f5"><label for="f5">Open <b>https://review.pasel-liberia.org/healthz</b>. It should show a short message containing <code>"ok":true</code> and the engine version. Then open <b>https://review.pasel-liberia.org</b>: the sign-in page appears. <span class="sub">Always use this address. The long <code>railway.app</code> address will refuse to sign anyone in, on purpose.</span></label></div>
+</section>
+
+<section data-s="6">
+<header><span class="n">Step 6</span><h2>Add the directors and give them their keys</h2><span class="time">15 min</span></header>
+<div class="st"><input type="checkbox" id="g3"><label for="g3">Open <b>https://review.pasel-liberia.org/admin</b>. Paste the admin token and press <b>Unlock</b>. <span class="sub">The token stays in the page’s memory only and is gone when you close the tab.</span></label></div>
+<div class="st"><input type="checkbox" id="g4"><label for="g4">Under <b>Add a director</b>, add <b>James Josiah</b>, <b>Dr. James T Josiah</b> and <b>Robeck Boakai</b>, each with the email address where they want their sign-in code. <span class="sub">The board is these three, so two votes decide. Use each person’s own private address, not a shared one. Check the spelling of the address: the code goes there.</span></label></div>
+<div class="st"><input type="checkbox" id="g5"><label for="g5">After each one is added, a personal key is shown (it starts with <code>PD-</code>). <b>It appears once.</b> Give it to that director <b>in person, or in a private message to their phone, not by email</b>. <span class="sub">That keeps the two locks apart: the key never travels the same way as the code. Each director should keep it in a password manager. If a key is lost, press <b>New key</b> next to their name; the old one stops working.</span></label></div>
+<div class="st"><input type="checkbox" id="g6"><label for="g6">The admin page shows no yellow “NOT being emailed” warning, and the integrity line is green.</label></div>
+<div class="st"><input type="checkbox" id="g7"><label for="g7">Each director opens <b>https://review.pasel-liberia.org</b> once: types their email and key, presses the button, waits for the email, types the six-digit code. They see an empty list. <span class="sub">If the email does not come in two minutes, look in the spam folder and see “If something goes wrong” below.</span></label></div>
+<div class="st"><input type="checkbox" id="g8"><label for="g8">Under <b>Engineers’ phone keys</b> add one key for each engineer or phone (name, plus a note such as “phone 2”). A key starts with <code>PE-</code>. <span class="sub">It goes into the PASEL app on that phone (Settings), which comes with the next app update. If a phone is lost, press <b>Revoke</b>. Every submission shows which engineer’s key sent it.</span></label></div>
+</section>
+
+<section data-s="7">
+<header><span class="n">Step 7</span><h2>Try the whole path with a test analysis</h2><span class="time">10 min</span></header>
+<p>The phone app does not send yet; that is the next update. This test uses a small program on your computer (needs Node, which you already have for the app).</p>
+<div class="st"><input type="checkbox" id="h1"><label for="h1">Open a terminal in the unzipped folder and run (with one of the <code>PE-</code> keys):<br><code class="long">node send-test.js https://review.pasel-liberia.org PE-your-key</code><br><span class="sub">It should say “Received. Submission #1 is waiting for the directors.”</span></label></div>
+<div class="st"><input type="checkbox" id="h2"><label for="h2">A director opens the page. The test appears under <b>Needs my vote</b>. They open it, look through the numbers, and vote. <span class="sub">Vote <b>Deny</b> with a reason such as “test only”. A second director does the same and it is decided. The first director sees only “1 of 3 voted” until they vote themselves.</span></label></div>
+<div class="st"><input type="checkbox" id="h3"><label for="h3">Open <b>Audit log</b>. Every step is listed, and the banner says the integrity check passed. <span class="sub">The test stays in the record for good. That is how it is meant to work.</span></label></div>
+</section>
+
+<section data-s="8">
+<header><span class="n">Step 8</span><h2>Lock it down and plan the backups</h2><span class="time">5 min</span></header>
+<div class="st"><input type="checkbox" id="i1"><label for="i1">Once all three directors have signed in, in Railway <b>delete the variable <code>PASEL_ADMIN_TOKEN</code></b>. The <code>/admin</code> page then disappears completely. <span class="sub">When you need to add a phone key or change the board, add the variable back (it takes a minute to redeploy), do the job, and delete it again. It is also fine to keep it if you accept the risk, but the token is then the most valuable secret you have.</span></label></div>
+<div class="st"><input type="checkbox" id="i2"><label for="i2">Put a repeating reminder in your calendar (monthly): open <code>/admin</code>, press <b>Download a backup</b>, and keep the file somewhere private. <span class="sub">The service also keeps seven daily copies, but they sit on the same storage, so they don’t help if the storage itself were lost.</span></label></div>
+<div class="st"><input type="checkbox" id="i3"><label for="i3">Write down who holds the Railway, GitHub, GoDaddy and Resend logins. Make sure at least two trusted people can reach them. <span class="sub">If the only person who knows them is unavailable, nobody can fix the service.</span></label></div>
+</section>
+
+<section>
+<header><h2>If something goes wrong</h2></header>
+<details><summary>The deploy log says “cannot start yet”</summary><p>Read the list under it. Each line names a missing or wrong variable (for example the storage is not attached, or the origin does not start with https://). Fix it in Railway and it redeploys.</p></details>
+<details><summary>The log shows an error about <code>node:sqlite</code> or the Node version</summary><p>This service needs Node 22 or higher. The build log shows the version Railway chose near the top. Send me that log; the fix is a one-line change.</p></details>
+<details><summary>A director’s sign-in code never arrives</summary><p>Check the spam folder. In Resend open <b>Logs</b>: is the email listed, and did it fail? Check the domain shows <b>Verified</b> and that <code>PASEL_MAIL_FROM</code> ends in <code>@mail.pasel-liberia.org</code>. In Railway’s deploy log a line starting <code>mail.error</code> says what the mail service answered. You can ask for a new code only every 30 seconds.</p></details>
+<details><summary>“Too many attempts. Wait a few minutes”</summary><p>That is the guard against guessing. It clears by itself after about 15 minutes. It only affects the person and place that made too many tries.</p></details>
+<details><summary>The page says “That request did not come from the review page”</summary><p>The page was opened through the long <code>railway.app</code> address. Use <b>https://review.pasel-liberia.org</b>.</p></details>
+<details><summary>A director lost their key, or someone left</summary><p>Turn the admin page on (step 8), then use <b>New key</b> to replace a lost key, or <b>Remove</b> to take someone off the board. Removing a director changes how many votes are needed (more than half of whoever is on the board), and any open submission is re-counted automatically. A removed director’s votes stop counting.</p></details>
+<details><summary>An engineer’s phone is lost</summary><p>Turn the admin page on, press <b>Revoke</b> next to that key, then issue a new one. The old key stops working at once.</p></details>
+<details><summary>Two directors disagree on a board of two (or any even board)</summary><p>The submission stays open and is marked as stuck, because neither side can reach more than half. It can only be decided after the board changes (a director is added or removed), so that a tie is never settled by chance. This is deliberate.</p></details>
+<details><summary>The admin page or the audit page says the integrity check found a problem</summary><p>Do not change anything. Download a backup first, then send me the problem lines shown. The log is built so that changes outside the service leave marks, and this is how they show.</p></details>
+</section>
+
+<section>
+<header><h2>What this protects, and what it can’t</h2></header>
+<p>Every analysis is re-run by the service, so a phone cannot send made-up results. A decision needs more than half of the board, nobody can vote twice or change a vote, and every step is chained in a log that the page re-checks. It is built to show tampering, not to make tampering impossible: someone who controlled both the database <b>and</b> <code>PASEL_SECRET</code> could rewrite history without the check noticing. That is why the Railway and GitHub accounts and the two secrets must stay with people you trust. The sign-in attempt limits are kept in memory, so they start again from zero whenever the service restarts.</p>
+</section>
+
+<footer>Made for the PASEL review service. If a step doesn’t match what you see on screen, send a screenshot.</footer>
+</main>
+<div id="t" role="status"></div>
+<script>
+(function(){
+  var KEY='pasel.review.deploy.v1',boxes=[].slice.call(document.querySelectorAll('.st input')),state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){state={}}
+  function paint(){
+    var n=0;boxes.forEach(function(b){b.checked=!!state[b.id];b.closest('.st').classList.toggle('done',b.checked);if(b.checked)n++});
+    document.getElementById('cnt').textContent=n+' of '+boxes.length+' done';
+    document.getElementById('fill').style.width=(boxes.length?Math.round(n/boxes.length*100):0)+'%';
+  }
+  boxes.forEach(function(b){b.addEventListener('change',function(){state[b.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}paint()})});
+  function toast(m){var t=document.getElementById('t');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on')},1600)}
+  function copy(v){
+    try{navigator.clipboard.writeText(v).then(function(){toast('Copied')},function(){toast('Select the text and copy it')})}catch(x){toast('Select the text and copy it')}
+  }
+  function random48(){
+    var a=new Uint8Array(24);crypto.getRandomValues(a);
+    return Array.prototype.map.call(a,function(x){return ('0'+x.toString(16)).slice(-2)}).join('');
+  }
+  document.addEventListener('click',function(e){
+    var g=e.target.closest('button.gen');
+    if(g){e.preventDefault();e.stopPropagation();document.getElementById(g.getAttribute('data-for')).textContent=random48();toast('Made. Copy it now and save it.');return}
+    var b=e.target.closest('button.cp');if(!b)return;e.preventDefault();e.stopPropagation();
+    var from=b.getAttribute('data-from');
+    if(from){var el=document.getElementById(from);if(!el||el.textContent.charAt(0)==='('){toast('Press the Make button first');return}copy(el.textContent);return}
+    copy(b.getAttribute('data-c'));
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

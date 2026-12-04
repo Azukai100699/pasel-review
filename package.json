@@ -1,0 +1,16 @@
+{
+  "name": "pasel-review-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PASEL review service: receives analyses from engineers' phones, re-runs the engine, and lets the board approve or deny.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --no-warnings test/test_logic.js && node --no-warnings test/test_api.js && node --no-warnings test/test_cli_static.js",
+    "break-it": "node test/mutation_check.js",
+    "admin": "node --disable-warning=ExperimentalWarning pasel-admin.js"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}
