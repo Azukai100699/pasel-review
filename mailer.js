@@ -22,7 +22,17 @@ function makeMailer(cfg, log = () => {}) {
       body: JSON.stringify({ from: m.from, to: [to], subject, text }),
       signal: AbortSignal.timeout(15000),
     });
-    if (!res.ok) throw new Error('mail service answered ' + res.status);
+    if (!res.ok) {
+      /* Say why, as the mail service says it, so a wrong key or an unverified domain can be told apart.
+         The key itself is never written to the log, even if a service were to repeat it. */
+      let why = '';
+      try {
+        const body = await res.json();
+        why = [body && body.name, body && (body.message || (body.error && body.error.message))].filter(Boolean).join(': ');
+      } catch (_) { /* no readable reason given */ }
+      why = String(why).split(m.apiKey || '\u0000').join('re_...').replace(/re_[A-Za-z0-9_-]{8,}/g, 're_...').slice(0, 240);
+      throw new Error('mail service answered ' + res.status + (why ? ' (' + why + ')' : ''));
+    }
     return { ok: true };
   }
   return { send, outbox, mode: m.mode };
